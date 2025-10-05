@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfólio — Seu Nome</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#7c3aed;--muted:#94a3b8;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071028 0%, #081226 60%);color:#e6eef8}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:36px auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;background:linear-gradient(135deg,var(--accent),#0ea5a4);border-radius:12px;display:grid;place-items:center;font-weight:800}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:4px 0 0;color:var(--muted)}
+    nav a{margin-left:12px;padding:8px 12px;border-radius:10px;background:transparent;border:1px solid transparent;color:var(--muted)}
+    nav a:hover{border-color:rgba(255,255,255,0.06);color:#fff}
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;margin-top:28px;align-items:start}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:16px;padding:20px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .hero-left h2{font-size:28px;margin:0 0 8px}
+    .services{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .service{background:var(--glass);padding:10px 12px;border-radius:10px;color:var(--muted);font-size:14px}
+    .cta{margin-top:18px;display:flex;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:var(--accent);color:white;font-weight:600;border:none;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+    .proj{padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border:1px solid rgba(255,255,255,0.03)}
+    .proj h3{margin:0;font-size:16px}
+    .proj p{margin:6px 0 12px;color:var(--muted);font-size:13px}
+    .proj a{display:inline-block;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.03);font-size:13px}
+    footer{margin-top:36px;padding:20px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);display:flex;justify-content:space-between;align-items:center}
+
+    /* responsive */
+    @media (max-width:980px){.hero{grid-template-columns:1fr} .projects{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:640px){.projects{grid-template-columns:1fr} header{flex-direction:column;align-items:flex-start} nav{margin-top:8px} }
+
+    /* floating contact */
+    .float-contact{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:60}
+    .float-contact a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#06b6d4);color:white;font-weight:700;box-shadow:0 6px 24px rgba(124,58,237,0.18)}
+
+    /* project detail modal */
+    .modal{position:fixed;inset:0;display:none;place-items:center;background:linear-gradient(180deg,rgba(2,6,23,0.6),rgba(2,6,23,0.85));padding:40px}
+    .modal.show{display:grid}
+    .modal-card{max-width:900px;width:100%;background:linear-gradient(180deg,#071226,#071426);border-radius:14px;padding:20px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SN</div>
+        <div>
+          <h1>Seu Nome — Dev & E‑commerce</h1>
+          <p class="lead">Sites rápidos • Plataformas seguras • Integrações (APIs, pagamentos, automações)</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#projetos">Projetos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato" class="btn ghost">Contato</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card hero-left">
+        <h2> Daqui surgem as melhores lojas e plataformas da web — Segurança e credibilidade.</h2>
+        <p class="lead">Montagens com CMS leve, integrações de pagamento, automações via webhook e escala para crescimento.</p>
+
+        <div id="servicos" class="services">
+          <div class="service">Sites one‑page de conversão</div>
+          <div class="service">E‑commerce com checkout rápido</div>
+          <div class="service">Plataformas SaaS / assinaturas</div>
+          <div class="service">Integração: PagSeguro, Stripe, MercadoPago</div>
+          <div class="service">Hospedagem: GitHub Pages / Netlify / Vercel</div>
+        </div>
+
+        <div class="cta">
+          <a class="btn" href="#projetos">Ver demonstrações</a>
+          <a class="btn ghost" href="#contato">Falar comigo</a>
+        </div>
+
+        <h3 style="margin-top:20px">Destaques</h3>
+        <ul style="margin:8px 0 0;padding-left:18px;color:var(--muted)">
+          <li>Performance: páginas <strong>sub‑1s</strong> (core web vitals friendly)</li>
+          <li>Segurança: CSP, headers e práticas básicas de proteção</li>
+          <li>Integrações: pagamentos, envios, analytics e CRMs</li>
+        </ul>
+      </div>
+
+      <aside class="card" style="height:100%;display:flex;flex-direction:column;gap:12px">
+        <h3 style="margin:0">Contato rápido</h3>
+        <p style="margin:0;color:var(--muted)">Escolha um canal — vou responder rápido.</p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+          <!-- Substitute the phone and username below with your real ones -->
+          <a class="btn" href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento%20para%20um%20site%20/loja">WhatsApp</a>
+          <a class="btn" href="https://t.me/seuusuario">Telegram</a>
+          <a class="btn ghost" href="mailto:seu@email.com">E‑mail</a>
+        </div>
+
+        <div style="margin-top:auto;color:var(--muted);font-size:13px">
+          <strong>Disponível para:</strong>
+          <div>Freela • Projetos fechados • Entregas rápidas</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projetos">
+      <h2 style="margin-top:26px">Demonstrações & E‑commerce</h2>
+      <p style="color:var(--muted);margin:6px 0 12px">Clique em "Live" para abrir a loja de demonstração (exemplos fictícios).</p>
+
+      <div class="projects">
+        <article class="proj">
+          <h3>Loja Rápida — Fashion Mini</h3>
+          <p>Loja one‑page com checkout simplificado, cupom e integração com Stripe (checkout embutido).</p>
+          <a href="https://example.com/demo-fashion" target="_blank" rel="noopener">Live</a>
+          <a href="#" style="margin-left:8px" onclick="openModal(1);return false;">Detalhes</a>
+        </article>
+
+        <article class="proj">
+          <h3>Marketplace Simples — Artes & Presentes</h3>
+          <p>Multi‑vendor fake para demonstração — carrinho, filtros e rating.</p>
+          <a href="https://example.com/demo-marketplace" target="_blank" rel="noopener">Live</a>
+          <a href="#" style="margin-left:8px" onclick="openModal(2);return false;">Detalhes</a>
+        </article>
+
+        <article class="proj">
+          <h3>Assinaturas — Box Mensal</h3>
+          <p>Fluxo de assinaturas recorrentes, painel de assinante e integração com pagamentos por cartão.</p>
+          <a href="https://example.com/demo-subscriptions" target="_blank" rel="noopener">Live</a>
+          <a href="#" style="margin-left:8px" onclick="openModal(3);return false;">Detalhes</a>
+        </article>
+
+        <article class="proj">
+          <h3>Loja Digital — Cursos & Downloads</h3>
+          <p>Entrega digital automática com proteção de links e integração de e‑mail marketing.</p>
+          <a href="https://example.com/demo-digital" target="_blank" rel="noopener">Live</a>
+          <a href="#" style="margin-left:8px" onclick="openModal(4);return false;">Detalhes</a>
+        </article>
+
+        <article class="proj">
+          <h3>Pop‑up Shop — Campanha Limitada</h3>
+          <p>Landing + carrinho leve para vendas de tempo limitado com timer e estoque dinâmico.</p>
+          <a href="https://example.com/demo-popup" target="_blank" rel="noopener">Live</a>
+          <a href="#" style="margin-left:8px" onclick="openModal(5);return false;">Detalhes</a>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Seu Nome — Desenvolvedor Web</div>
+      <div style="color:var(--muted);font-size:13px">Hospedagem sugerida: GitHub Pages • Netlify • Vercel</div>
+    </footer>
+  </div>
+
+  <!-- floating contacts -->
+  <div class="float-contact">
+    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20vim%20do%20site%20e%20gostaria%20de%20um%20or%C3%A7amento" target="_blank">WhatsApp</a>
+    <a href="https://t.me/seuusuario" target="_blank">Telegram</a>
+  </div>
+
+  <!-- modal -->
+  <div id="modal" class="modal" onclick="closeModal(event)">
+    <div class="modal-card card" onclick="event.stopPropagation()">
+      <div id="modal-content"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <a id="modal-live" class="btn" href="#" target="_blank">Abrir demo</a>
+        <button class="btn ghost" onclick="closeModal();return false;">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const projects = {
+      1: {
+        title: 'Loja Rápida — Fashion Mini',
+        desc: 'One‑page, checkout rápido, cupom e integração Stripe. Ideal para dropshipping e coleções limitadas.',
+        link: 'https://example.com/demo-fashion'
+      },
+      2: {
+        title: 'Marketplace — Artes & Presentes',
+        desc: 'Multi‑vendor, painel de vendedor, rating e filtros por categoria.',
+        link: 'https://example.com/demo-marketplace'
+      },
+      3: {
+        title: 'Assinaturas — Box Mensal',
+        desc: 'Plano recorrente com painel de assinante, faturamento e gatilhos de e‑mail.',
+        link: 'https://example.com/demo-subscriptions'
+      },
+      4: {
+        title: 'Loja Digital — Cursos & Downloads',
+        desc: 'Entrega de conteúdo digital com proteção de links e integração de e‑mail marketing.',
+        link: 'https://example.com/demo-digital'
+      },
+      5: {
+        title: 'Pop‑up Shop — Campanha Limitada',
+        desc: 'Landing com timer e estoque dinâmico para vendas sazonais.',
+        link: 'https://example.com/demo-popup'
+      }
+    };
+
+    function openModal(id){
+      const p = projects[id];
+      if(!p) return;
+      document.getElementById('modal-content').innerHTML = `<h2 style="margin:0">${p.title}</h2><p style="color:var(--muted)">${p.desc}</p>`;
+      const live = document.getElementById('modal-live');
+      live.href = p.link;
+      document.getElementById('modal').classList.add('show');
+    }
+    function closeModal(e){
+      if(e && e.target && e.target.id !== 'modal') return;
+      document.getElementById('modal').classList.remove('show');
+    }
+  </script>
+</body>
+</html>
